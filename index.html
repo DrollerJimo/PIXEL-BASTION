@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Build your defenses, survive the waves, and protect the Pixel Bastion!">
+  <title>PIXEL BASTION — Tower Defense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Pixel Bastion home">
+        <span class="brand-mark">PB</span><span>PIXEL <b>BASTION</b></span>
+      </a>
+      <div class="game-stats" aria-live="polite">
+        <div class="stat"><span class="stat-icon gold-icon">◆</span><span class="stat-label">GOLD</span><strong id="gold-value">120</strong></div>
+        <div class="stat"><span class="stat-icon heart-icon">♥</span><span class="stat-label">LIVES</span><strong id="lives-value">20</strong></div>
+        <div class="stat"><span class="stat-icon score-icon">★</span><span class="stat-label">SCORE</span><strong id="score-value">0</strong></div>
+        <div class="stat level-stat"><span class="stat-label">STAGE</span><strong id="stage-value">—</strong></div>
+      </div>
+      <button class="icon-button" id="mute-button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <section class="game-layout">
+      <div class="play-area">
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="960" height="600" aria-label="Tower defense game map"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="game-overlay" id="game-overlay">
+            <section class="screen screen-main" id="screen-main">
+              <div class="menu-content">
+                <div class="eyebrow"><span></span> A PIXEL-PERFECT DEFENSE <span></span></div>
+                <h1>PIXEL<br><em>BASTION</em></h1>
+                <p class="menu-subtitle">A kingdom worth defending.</p>
+                <div class="menu-buttons">
+                  <button class="primary-button" data-screen="levels"><span>▶</span> PLAY</button>
+                  <button class="menu-button" data-screen="levels">▦ &nbsp; LEVEL SELECT</button>
+                  <button class="menu-button" data-screen="settings">⚙ &nbsp; SETTINGS</button>
+                  <button class="menu-button" data-screen="how-to">? &nbsp; TUTORIAL GUIDE</button>
+                </div>
+                <p class="credits">© PIXEL BASTION &nbsp;·&nbsp; DEFEND THE REALM</p>
+              </div>
+            </section>
+
+            <section class="screen modal-screen hidden" id="screen-levels">
+              <div class="modal-card">
+                <button class="close-button" data-screen="main" aria-label="Back">×</button>
+                <span class="eyebrow">CHOOSE YOUR BATTLE</span>
+                <h2>SELECT A STAGE</h2>
+                <div class="level-cards" id="level-cards"></div>
+                <button class="text-button" data-screen="main">← BACK TO MAIN MENU</button>
+              </div>
+            </section>
+
+            <section class="screen modal-screen hidden" id="screen-settings">
+              <div class="modal-card settings-card">
+                <button class="close-button" data-screen="main" aria-label="Back">×</button>
+                <span class="eyebrow">MAKE YOURSELF AT HOME</span>
+                <h2>SETTINGS</h2>
+                <label class="setting-row">Music volume <input id="music-volume" type="range" min="0" max="100" value="35"><output id="music-output">35%</output></label>
+                <label class="setting-row">Sound effects <input id="sfx-volume" type="range" min="0" max="100" value="65"><output id="sfx-output">65%</output></label>
+                <label class="setting-row">Graphics quality <select id="quality-select"><option value="high">High — extra particles</option><option value="low">Low — smoother play</option></select></label>
+                <div class="settings-actions"><button class="menu-button" id="sound-toggle">♫ &nbsp; SOUND: ON</button><button class="menu-button" id="fullscreen-button">⛶ &nbsp; FULLSCREEN</button></div>
+                <button class="text-button" data-screen="main">← BACK TO MAIN MENU</button>
+              </div>
+            </section>
+
+            <section class="screen modal-screen hidden" id="screen-how-to">
+              <div class="modal-card how-card">
+                <button class="close-button" data-screen="main" aria-label="Back">×</button>
+                <span class="eyebrow">THE REALM NEEDS YOU</span>
+                <h2>HOW TO PLAY</h2>
+                <div class="tutorial-progress" aria-label="Tutorial progress"><span id="tutorial-progress-fill"></span></div>
+                <p class="tutorial-counter" id="tutorial-counter" aria-live="polite">STEP 1 OF 5</p>
+                <div class="how-steps" id="tutorial-steps" aria-live="polite">
+                  <article class="tutorial-step">
+                    <b>01</b><span><strong>Your mission</strong>Stop each enemy before it reaches your castle. You begin with 20 lives and 120 gold; every enemy that slips through costs one life.</span>
+                  </article>
+                  <article class="tutorial-step hidden">
+                    <b>02</b><span><strong>Choose your defenders</strong>Select a tower card to see its cost. Archers are affordable all-rounders; cannons deal splash damage, while mages, frost towers, and ballistas can hit flying foes.</span>
+                  </article>
+                  <article class="tutorial-step hidden">
+                    <b>03</b><span><strong>Place towers on grass</strong>After choosing a tower, click or tap an open spot beside the road. Keep clear of the path and other towers. You can build between waves or while enemies advance.</span>
+                  </article>
+                  <article class="tutorial-step hidden">
+                    <b>04</b><span><strong>Start the wave</strong>Press START WAVE when your defenses are ready, or let the preparation timer run down. Towers automatically target enemies in range; watch the wave counter and progress bar.</span>
+                  </article>
+                  <article class="tutorial-step hidden">
+                    <b>05</b><span><strong>Adapt and upgrade</strong>Select a placed tower to check its range and stats. Upgrade it up to level 4, or sell it for 65% of its total cost. Survive every wave—including the final boss—to unlock the next stage.</span>
+                  </article>
+                </div>
+                <div class="tutorial-controls">
+                  <button class="menu-button" id="tutorial-back" type="button" disabled>← BACK</button>
+                  <button class="primary-button compact" id="tutorial-next" type="button">NEXT →</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen modal-screen hidden" id="screen-result">
+              <div class="modal-card result-card">
+                <span class="eyebrow" id="result-eyebrow">THE REALM IS SAFE</span>
+                <h2 id="result-title">STAGE CLEARED!</h2>
+                <p class="result-subtitle" id="result-subtitle">A victory worthy of legend.</p>
+                <div class="result-stats"><span>FINAL SCORE<strong id="result-score">0</strong></span><span>FOES DEFEATED<strong id="result-kills">0</strong></span><span>WAVES CLEARED<strong id="result-waves">0 / 0</strong></span><span>GOLD EARNED<strong id="result-gold">0</strong></span></div>
+                <div class="result-actions" id="result-actions"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="map-footer">
+          <span id="map-caption">GREEN MEADOWS</span>
+          <span class="map-hint" id="map-hint">Choose a tower to begin your defense</span>
+          <span class="wave-label" id="wave-label">WAVE — / —</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-heading"><span class="heading-dot"></span><span>YOUR DEFENSES</span><small>BUILD</small></div>
+        <div class="tower-list">
+          <button class="tower-card" data-tower="archer"><span class="tower-art archer-art">♜</span><span class="tower-info"><strong>Archer</strong><small>Quick · Balanced</small></span><span class="tower-price">◆ 50</span></button>
+          <button class="tower-card" data-tower="cannon"><span class="tower-art cannon-art">◉</span><span class="tower-info"><strong>Cannon</strong><small>Blast · Heavy</small></span><span class="tower-price">◆ 85</span></button>
+          <button class="tower-card" data-tower="mage"><span class="tower-art mage-art">✦</span><span class="tower-info"><strong>Mage</strong><small>Long range · Air</small></span><span class="tower-price">◆ 110</span></button>
+          <button class="tower-card" data-tower="ice"><span class="tower-art ice-art">❄</span><span class="tower-info"><strong>Frost</strong><small>Slow · Air</small></span><span class="tower-price">◆ 130</span></button>
+          <button class="tower-card" data-tower="ballista"><span class="tower-art ballista-art">➶</span><span class="tower-info"><strong>Ballista</strong><small>Heavy · Air</small></span><span class="tower-price">◆ 150</span></button>
+          <button class="tower-card" data-tower="druid"><span class="tower-art druid-art">♧</span><span class="tower-info"><strong>Druid</strong><small>Roots · Ground</small></span><span class="tower-price">◆ 125</span></button>
+        </div>
+        <div class="selection-card" id="selection-card">
+          <div class="selection-empty"><span>⌖</span><strong>DEFENDER INFO</strong><small>Select a tower to view its details</small></div>
+          <div class="selection-details hidden" id="selection-details">
+            <div class="selection-title"><span id="selected-icon">♜</span><div><strong id="selected-name">Archer Tower</strong><small id="selected-level">LEVEL 1</small></div></div>
+            <div class="tower-stats"><span>DAMAGE <b id="selected-damage">—</b></span><span>RANGE <b id="selected-range">—</b></span><span>FIRE RATE <b id="selected-rate">—</b></span></div>
+            <button class="upgrade-button" id="upgrade-button">UPGRADE <span id="upgrade-cost">◆ 70</span></button>
+            <button class="sell-button" id="sell-button">SELL TOWER <span id="sell-value">◆ 32</span></button>
+          </div>
+        </div>
+        <div class="wave-panel">
+          <div class="wave-topline"><span id="wave-status">READY TO DEFEND</span><span id="enemy-count">0 FOES</span></div>
+          <div class="countdown-row"><span id="timer-label">WAVE STARTS IN</span><strong id="wave-timer">00:30</strong></div>
+          <div class="progress-track"><div id="wave-progress"></div></div>
+          <button class="wave-button" id="wave-button">▶ &nbsp; START WAVE 1</button>
+          <button class="pause-button" id="pause-button" disabled>Ⅱ &nbsp; PAUSE BATTLE</button>
+          <div class="panel-bottom"><span>BEST SCORE <b id="best-score">0</b></span><button id="restart-button" title="Restart level">↻ RESTART</button></div>
+        </div>
+        <div class="panel-tip"><span>✦</span><p><strong>TACTICAL TIP</strong><br>Place towers near bends for more time on target.</p></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>PIXEL BASTION <i>◆</i> DEFEND THE REALM</span><span>MADE FOR THE BRAVE &nbsp;·&nbsp; <span id="footer-stage">MEADOWS</span></span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
